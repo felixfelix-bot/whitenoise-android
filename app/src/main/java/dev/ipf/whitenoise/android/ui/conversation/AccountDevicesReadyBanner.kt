@@ -56,6 +56,7 @@ internal fun AccountDevicesReadyNotice(
     controller: ConversationController,
     appState: WhiteNoiseAppState,
     searchOpen: Boolean,
+    syncNoticeShown: Boolean = false,
 ) {
     val account = controller.conversationAccountRef ?: return
     val groupId = controller.group.groupIdHex
@@ -76,7 +77,7 @@ internal fun AccountDevicesReadyNotice(
             invitePending = controller.inviteBlocksHistory,
             ending = group.disbanding || group.disbanded || group.unrecoverable,
             searchOpen = searchOpen,
-            recoveryShown = controller.conversationGroupRecoveryRowVisible(),
+            recoveryShown = syncNoticeShown || controller.conversationGroupRecoveryRowVisible(),
             coolingDown = store.readyBannerCoolingDown(account, groupId),
         )
     var confirmOpen by rememberSaveable(account, groupId) { mutableStateOf(false) }
