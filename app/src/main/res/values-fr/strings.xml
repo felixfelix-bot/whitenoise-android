@@ -2929,4 +2929,8 @@
     <string name="first_run_chats_title">Lancez votre première conversation</string>
     <string name="first_run_chats_detail">Invitez une personne avec qui vous discutez. En attendant, posez vos questions à l’équipe White Noise.</string>
     <string name="first_run_new_chat">Nouveau chat</string>
+    <string name="chat_row_sync_catching_up">Rattrapage des messages</string>
+    <string name="chat_row_sync_delayed">Messages retardés</string>
+    <string name="chat_row_sync_stalled">Rattrapage impossible</string>
+    <string name="chat_row_sync_may_be_missing">Des messages peuvent manquer</string>
 </resources>

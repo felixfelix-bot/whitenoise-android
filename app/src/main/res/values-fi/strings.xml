@@ -3012,4 +3012,8 @@
     <string name="first_run_chats_title">Aloita ensimmäinen keskustelusi</string>
     <string name="first_run_chats_detail">Kutsu joku, jonka kanssa juttelet. Odotellessasi voit kysyä White Noisen tiimiltä mitä tahansa.</string>
     <string name="first_run_new_chat">Uusi keskustelu</string>
+    <string name="chat_row_sync_catching_up">Viestejä päivitetään</string>
+    <string name="chat_row_sync_delayed">Viestit viivästyvät</string>
+    <string name="chat_row_sync_stalled">Viestejä ei saada ajan tasalle</string>
+    <string name="chat_row_sync_may_be_missing">Viestejä saattaa puuttua</string>
 </resources>

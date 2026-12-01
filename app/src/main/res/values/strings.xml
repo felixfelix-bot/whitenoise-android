@@ -3124,4 +3124,9 @@
     <string name="first_run_chats_title">Start your first conversation</string>
     <string name="first_run_chats_detail">Invite someone you talk to. While you wait, ask the White Noise team anything.</string>
     <string name="first_run_new_chat">New chat</string>
+    <!-- Short sync labels shown below the affected chat name in the chat list. -->
+    <string name="chat_row_sync_catching_up">Catching up</string>
+    <string name="chat_row_sync_delayed">Messages delayed</string>
+    <string name="chat_row_sync_stalled">Can’t catch up</string>
+    <string name="chat_row_sync_may_be_missing">Messages may be missing</string>
 </resources>

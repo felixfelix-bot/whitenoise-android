@@ -2876,4 +2876,8 @@
     <string name="first_run_chats_title">開始你的第一段對話</string>
     <string name="first_run_chats_detail">邀請一位平常聊天的人。等待期間，可以向 White Noise 團隊提問。</string>
     <string name="first_run_new_chat">新聊天</string>
+    <string name="chat_row_sync_catching_up">正在追趕訊息</string>
+    <string name="chat_row_sync_delayed">訊息延遲</string>
+    <string name="chat_row_sync_stalled">無法追趕訊息</string>
+    <string name="chat_row_sync_may_be_missing">可能缺少部分訊息</string>
 </resources>

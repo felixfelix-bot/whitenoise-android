@@ -3030,4 +3030,8 @@
     <string name="first_run_chats_title">Начните первую беседу</string>
     <string name="first_run_chats_detail">Пригласите кого-нибудь, с кем вы общаетесь. Пока ждёте, можете задать любой вопрос команде White Noise.</string>
     <string name="first_run_new_chat">Новый чат</string>
+    <string name="chat_row_sync_catching_up">Загрузка пропущенных сообщений</string>
+    <string name="chat_row_sync_delayed">Сообщения задерживаются</string>
+    <string name="chat_row_sync_stalled">Не удаётся наверстать отставание</string>
+    <string name="chat_row_sync_may_be_missing">Некоторые сообщения могут отсутствовать</string>
 </resources>
