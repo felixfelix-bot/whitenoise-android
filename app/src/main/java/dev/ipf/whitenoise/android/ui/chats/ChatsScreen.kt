@@ -192,6 +192,7 @@ internal fun ChatsScreen(
     onFirstRunHelp: ((Boolean) -> Unit)? = null,
     onSavePrivateKey: (() -> Unit)? = null,
     chatsActive: () -> Boolean = { true },
+    onFlipToShowQr: (() -> Unit)? = null, // #4413: opt-in forward flip opens the active profile QR.
 ) {
     androidx.compose.runtime.LaunchedEffect(Unit) {
         appState.recordProductObservation(dev.ipf.whitenoise.android.state.ProductObservation.INBOX)
@@ -230,9 +231,7 @@ internal fun ChatsScreen(
         mutableStateOf<PendingChatDeparture?>(null)
     }
     val leavingAndDeleting =
-        remember(appState.activeAccountRef, appState.runtimeGeneration) {
-            mutableStateSetOf<String>()
-        }
+        remember(appState.activeAccountRef, appState.runtimeGeneration) { mutableStateSetOf<String>() }
     var pendingAbandonment by remember(appState.activeAccountRef, appState.runtimeGeneration) {
         mutableStateOf<PendingChatAbandonment?>(null)
     }
@@ -1410,9 +1409,10 @@ internal fun ChatsScreen(
             pendingBulkDelete != null ||
             pendingLeaveAndDelete != null ||
             accountSheets.isOpen
-    if (!showNewChatFlow && !otherSheetOpen() && !globalSearchPresentationState.filterSheetOpen) {
-        diagnosticsPrompt()
-    }
+    val listUnobstructed = !showNewChatFlow && !otherSheetOpen() && !globalSearchPresentationState.filterSheetOpen
+    if (listUnobstructed) diagnosticsPrompt()
+    val canFlip = listUnobstructed && !folderManagerOpen && !selectionMode && !searchOpen && pendingAbandonment == null
+    FlipToShowQrEffect(canFlip && chatsActive(), appState, onFlipToShowQr)
 
     val returnedSearchSelection = rememberReturnedSearchSelection(searchViewport?.selection)
     globalSearchReturnFocusExpiryEffect(
