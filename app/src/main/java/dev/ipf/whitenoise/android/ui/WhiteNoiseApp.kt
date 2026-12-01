@@ -92,10 +92,10 @@ import dev.ipf.whitenoise.android.ui.navigation.shouldComposeProtectedMainShell
 import dev.ipf.whitenoise.android.ui.navigation.warmResumeFirstUsefulSurface
 import dev.ipf.whitenoise.android.ui.onboarding.OnboardingScreen
 import dev.ipf.whitenoise.android.ui.onboarding.setup.AccountSetupScreen
+import dev.ipf.whitenoise.android.ui.settings.AccountWipeChrome
 import dev.ipf.whitenoise.android.ui.settings.DictationProviderChooser
 import dev.ipf.whitenoise.android.ui.settings.LocalKeyFileExportLauncher
 import dev.ipf.whitenoise.android.ui.settings.StartupUsageDiagnosticsPrompt
-import dev.ipf.whitenoise.android.ui.settings.AccountWipeChrome
 import dev.ipf.whitenoise.android.ui.settings.rememberKeyFileExport
 import dev.ipf.whitenoise.android.ui.testing.PerformanceTestTags
 import dev.ipf.whitenoise.android.ui.testing.exposePerformanceTestTags
