@@ -241,9 +241,7 @@ internal fun ChatsScreen(
     // A confirmed explicit pin returns this list to its top once the pinned row is projected (#3555).
     val pinFollow = remember(batchScope) { ChatPinFollowOwner() }
     var pendingStateBatch by remember(batchScope) { mutableStateOf<PendingChatListBatch?>(null) }
-    var directBatchResult by remember(batchScope) {
-        mutableStateOf<ChatListBatchResult?>(null)
-    }
+    var directBatchResult by remember(batchScope) { mutableStateOf<ChatListBatchResult?>(null) }
     var directBatchAttempt by remember(batchScope) { mutableIntStateOf(0) }
     var directBatchChecking by remember(batchScope) { mutableStateOf(false) }
     var directBatchRunning by remember(batchScope) { mutableStateOf(false) }
@@ -1409,11 +1407,13 @@ internal fun ChatsScreen(
             pendingBulkDelete != null ||
             pendingLeaveAndDelete != null ||
             accountSheets.isOpen
-    val listUnobstructed = !showNewChatFlow && !otherSheetOpen() && !globalSearchPresentationState.filterSheetOpen
-    if (listUnobstructed) diagnosticsPrompt()
-    val canFlip = listUnobstructed && !folderManagerOpen && !selectionMode && !searchOpen && pendingAbandonment == null
-    FlipToShowQrEffect(canFlip && chatsActive(), appState, onFlipToShowQr)
 
+    fun listUnobstructed() = !showNewChatFlow && !otherSheetOpen() && !globalSearchPresentationState.filterSheetOpen
+    if (listUnobstructed()) diagnosticsPrompt()
+    FlipToShowQrEffect(appState, onFlipToShowQr) {
+        val noListAction = !folderManagerOpen && selectedChatIds.isEmpty() && pendingAbandonment == null
+        noListAction && listUnobstructed() && !searchOpen && chatsActive()
+    }
     val returnedSearchSelection = rememberReturnedSearchSelection(searchViewport?.selection)
     globalSearchReturnFocusExpiryEffect(
         owner = searchViewport?.selection,
