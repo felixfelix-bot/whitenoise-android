@@ -233,6 +233,7 @@ internal fun NewMessagePersonRow(
         index = index,
         count = count,
         isFollowed = candidate.isFollowing,
+        readyAccount = candidate.accountIdHex,
         enabled = enabled,
         onClick = personClick,
         onLongClick = profileClick,
